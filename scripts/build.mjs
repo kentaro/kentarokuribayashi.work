@@ -39,7 +39,7 @@ const bio = intro.split(/\n\s*\n/).map(s=>s.trim()).filter(s=>s && !s.startsWith
 const credentials = bio.shift().split(' / ').slice(3,5).join(' / ');
 const interests = bio.pop();
 const affiliationItems = marked.lexer(sections.get('所属')).find(t=>t.type==='list').items;
-const affiliationRoles = ['取締役CTO・ペパボ研究所長','理事','理事'];
+const affiliationRoles = ['取締役CTO・事業開発部長・ペパボ研究所長','理事','理事'];
 const affiliationLabels = ['WORK','TECHNOLOGY','HUMAN-CENTERED AI'];
 const affiliations = affiliationItems.map((item,index)=>`<li><p class="eyebrow">${affiliationLabels[index]}</p><div>${html(item.text)}<p class="affiliation-role">${affiliationRoles[index]}</p></div></li>`).join('');
 const career = marked.lexer(sections.get('学歴・経歴')).find(t=>t.type==='list');
@@ -95,7 +95,7 @@ template = template.replace(/<title>[\s\S]*?<\/title>/, `<title>栗林健太郎 
   .replace(/<link rel="stylesheet"[^>]+>/g, '')
   .replace(/<style>[\s\S]*?<\/style>/, ['tokens','global','heading','link'].map(n=>`<link rel="stylesheet" href="./assets/dads/${n}.css">`).join('\n')+'\n<link rel="stylesheet" href="./assets/style.css">')
   .replace(/<body>[\s\S]*?<\/body>/, `<body>${body}\n</body>`);
-const person = {'@context':'https://schema.org','@type':'ProfilePage',url:config.url,dateModified:config.contentUpdated,mainEntity:{'@type':'Person',name:config.name,alternateName:['あんちぽ','antipop',config.englishName],url:config.url,image:new URL('assets/portrait.jpg',config.url).href,jobTitle:'取締役CTO',worksFor:{'@type':'Organization',name:'GMOペパボ株式会社',url:'https://pepabo.com/'},alumniOf:[{'@type':'CollegeOrUniversity',name:'北陸先端科学技術大学院大学'},{'@type':'CollegeOrUniversity',name:'東京都立大学'}],sameAs:['https://github.com/kentaro','https://x.com/kentaro','https://facebook.com/kentarok','https://www.linkedin.com/in/kentaro-kuribayashi']}};
+const person = {'@context':'https://schema.org','@type':'ProfilePage',url:config.url,dateModified:config.contentUpdated,mainEntity:{'@type':'Person',name:config.name,alternateName:['あんちぽ','antipop',config.englishName],url:config.url,image:new URL('assets/portrait.jpg',config.url).href,jobTitle:'取締役CTO兼事業開発部長',worksFor:{'@type':'Organization',name:'GMOペパボ株式会社',url:'https://pepabo.com/'},alumniOf:[{'@type':'CollegeOrUniversity',name:'北陸先端科学技術大学院大学'},{'@type':'CollegeOrUniversity',name:'東京都立大学'}],sameAs:['https://github.com/kentaro','https://x.com/kentaro','https://facebook.com/kentarok','https://www.linkedin.com/in/kentaro-kuribayashi']}};
 template = template.replace('</head>',`<script type="application/ld+json">${JSON.stringify(person).replaceAll('<','\\u003c')}</script>\n</head>`);
 await rm(path.join(root,'dist'),{recursive:true,force:true});
 await mkdir(path.join(root,'dist'),{recursive:true});
